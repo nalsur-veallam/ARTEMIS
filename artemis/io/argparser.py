@@ -11,7 +11,7 @@ def parse():
     """
 
     parser = argparse.ArgumentParser()
-    parser.set_defaults(func=lambda args: parser.print_help())
+    parser.set_defaults(func=lambda args: parser.print_help(), verb=False)
 
     subparsers = parser.add_subparsers(
         title="modules",
@@ -31,7 +31,7 @@ def parse():
     map_parser = subparsers.add_parser("map", help="MIE map module.")
 
     map_parser.add_argument(
-        "files", type=str, nargs="+", default="map.json", help=".json-file or .par-file"
+        "files", type=str, nargs="*", help=".json-file or .par-file"
     )
 
     map_parser.add_argument(
@@ -65,6 +65,12 @@ def parse():
 
     map_parser.add_argument("-n2", type=float, help="Second custom number of frames.")
 
+    map_parser.add_argument("-map", type=str, help="Map file (.json).")
+
+    map_parser.add_argument("-par1", type=str, help="First .par-file.")
+
+    map_parser.add_argument("-par2", type=str, help="Second .par-file.")
+
     map_parser.add_argument("-o", type=str, help="Outfile path.")
 
     map_parser.add_argument("-lin", action="store_true", help="Linear denoising.")
@@ -90,9 +96,7 @@ def parse():
 
     allostery_parser = subparsers.add_parser("allostery", help="Allostery module.")
 
-    allostery_parser.add_argument(
-        "files", type=str, nargs="+", default="map.json", help=".json-file"
-    )
+    allostery_parser.add_argument("files", type=str, nargs="*", help=".json-file")
     allostery_parser.add_argument(
         "-verb", action="store_true", help="Write additional output."
     )
@@ -111,6 +115,20 @@ def parse():
 
     allostery_parser.add_argument(
         "--analysis", action="store_true", help="Analyze allostery."
+    )
+
+    allostery_parser.add_argument("-map", type=str, help="Map file (.json).")
+
+    allostery_parser.add_argument("-groups", type=str, help="Groups file (.json).")
+
+    allostery_parser.add_argument(
+        "-clusters", type=str, help="Clusters file (.json) from cluster --cluster."
+    )
+
+    allostery_parser.add_argument(
+        "-allostery",
+        type=str,
+        help="Allostery file (.json) from allostery --search or --critical.",
     )
 
     allostery_parser.add_argument("-o", type=str, help="Outfile path.")
@@ -148,9 +166,7 @@ def parse():
 
     cluster_parser = subparsers.add_parser("cluster", help="Clustering module.")
 
-    cluster_parser.add_argument(
-        "files", type=str, nargs="+", default="map.json", help=".json-file"
-    )
+    cluster_parser.add_argument("files", type=str, nargs="*", help=".json-file")
 
     cluster_parser.add_argument(
         "-verb", action="store_true", help="Write additional output."
@@ -178,6 +194,14 @@ def parse():
 
     cluster_parser.add_argument(
         "-nclust", type=int, default=3, help="Number of clusters (default is 3)."
+    )
+
+    cluster_parser.add_argument("-map", type=str, help="Map file (.json).")
+
+    cluster_parser.add_argument("-groups", type=str, help="Groups file (.json).")
+
+    cluster_parser.add_argument(
+        "-clusters", type=str, help="Clusters file (.json) from cluster --cluster."
     )
 
     cluster_parser.add_argument("-o", type=str, help="Outfile path.")

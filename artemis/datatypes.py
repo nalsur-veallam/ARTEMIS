@@ -264,17 +264,11 @@ class ALLOSTERY:
         try:
             self.allosteric_site = np.array(data["allosteric_site"])
         except Exception:
-            print(
-                f"Caution: Can't get data from file {filename} by 'allosteric_site' key. Continues without this data."
-            )
             self.allosteric_site = None
 
         try:
             self.intensity = np.array(data["intensity"])
         except Exception:
-            print(
-                f"Caution: Can't get data from file {filename} by 'intensity' key. Continues without this data."
-            )
             self.intensity = None
 
     def check(self) -> None:
@@ -477,49 +471,32 @@ class CLUSTERS:
         try:
             self.active_site = np.array(data["active_site"])
         except Exception:
-            print(
-                f"Caution: Can't get data from file {filename} by 'active_site' key. Continues without this data."
-            )
             self.active_site = None
 
         try:
             self.allosteric_site = np.array(data["allosteric_site"])
         except Exception:
-            print(
-                f"Caution: Can't get data from file {filename} by 'allosteric_site' key. Continues without this data."
-            )
             self.allosteric_site = None
 
         try:
             self.reference_group = np.array(data["reference_group"])
         except Exception:
-            print(
-                f"Caution: Can't get data from file {filename} by 'reference_group' key. Continues without this data."
-            )
             self.reference_group = None
 
         try:
             self.restriction_group = np.array(data["restriction_group"])
         except Exception:
-            print(
-                f"Caution: Can't get data from file {filename} by 'restriction_group' key. Continues without this data."
-            )
             self.restriction_group = None
 
         try:
             self.clustering_labels = np.array(data["clustering_labels"])
         except Exception:
-            print(
-                f"Caution: Can't get data from file {filename} by 'clustering_labels' key. Continues without this data."
-            )
             self.clustering_labels = None
 
         try:
             self.NClusters = int(data["NClusters"])
         except Exception:
-            print(
-                f"Caution: Can't get data from file {filename} by 'NClusters' key. Continues without this data."
-            )
+            pass
 
     def check(self) -> None:
         if len(self.names) != self.NResidues:

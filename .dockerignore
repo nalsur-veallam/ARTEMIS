@@ -1,0 +1,7 @@
+.git
+bin
+obj
+*.egg-info
+**/__pycache__
+.pytest_cache
+.ruff_cache

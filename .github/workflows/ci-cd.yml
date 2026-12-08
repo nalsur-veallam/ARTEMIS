@@ -15,19 +15,20 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
-      uses: mamba-org/setup-micromamba@v1
+      uses: mamba-org/setup-micromamba@v3
       with:
         environment-file: environment.yml
         environment-name: artemis
         cache-environment: true
     - name: Precommit Checks
-      uses: pre-commit/action@v3.0.1
+      run: pre-commit run --show-diff-on-failure --color=always --all-files
+      shell: micromamba-shell {0}
     - name: Run tests
       run: pytest -v --noconftest --numprocesses=4 --cov=artemis --cov-report=xml --no-cov-on-fail --cov-branch tests
       shell: micromamba-shell {0}
